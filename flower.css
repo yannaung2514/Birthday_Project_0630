@@ -1,0 +1,89 @@
+/* အခြေခံ Background နဲ့ Font Style */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffeef8, #e0f2fe);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container ပတ်လည် Setup */
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* အလယ်က Flower Bucket (Image) Style နှင့် Floating Animation */
+.large-flower {
+    width: 350px; /* ပုံရဲ့ Size ကို ဒီမှာ စိတ်ကြိုက် အကြီးအသေး ပြင်နိုင်ပါတယ် */
+    height: auto; /* အချိုးအစား မပျက်သွားစေရန် */
+    animation: floatAnimation 4s ease-in-out infinite;
+    z-index: 2;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.large-flower:hover {
+    transform: scale(1.1) rotate(5deg); /* Hover လုပ်ရင် အနည်းငယ် ကြီးပြီး စောင်းသွားစေရန် */
+}
+
+/* Sticky Notes များရဲ့ အခြေခံပုံစံ */
+.sticky-note {
+    position: absolute;
+    width: 180px;
+    padding: 15px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.5;
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index: 1;
+}
+
+/* Sticky Notes များကို Hover လုပ်ချိန် */
+.sticky-note:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* Sticky Notes ၆ ခုအား ပတ်ပတ်လည် နေရာချထားခြင်း */
+.note-1 { top: 12%; left: 15%; transform: rotate(-6deg); background-color: #ffcfdf; }
+.note-2 { top: 12%; right: 15%; transform: rotate(5deg); background-color: #dcfce7; }
+.note-3 { bottom: 15%; left: 15%; transform: rotate(4deg); background-color: #e0f2fe; }
+.note-4 { bottom: 15%; right: 15%; transform: rotate(-5deg); background-color: #fef08a; }
+
+/* Note အသစ် ၂ ခုအတွက် နေရာချထားမှု (ဘယ်/ညာ အလယ်နားဝန်းကျင်) */
+.note-5 { top: 40%; left: 8%; transform: rotate(3deg); background-color: #fae8ff; }
+.note-6 { top: 40%; right: 8%; transform: rotate(-4deg); background-color: #ffedd5; }
+
+/* Go Back Button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    color: #64748b;
+    font-weight: bold;
+    z-index: 100;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* ပန်းခြင်းလေး ငြိမ့်ငြိမ့်လေး လှုပ်ရှားနေမယ့် Animation */
+@keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}

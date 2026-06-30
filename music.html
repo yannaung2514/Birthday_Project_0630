@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Playlist 🎵</title>
+    <link rel="stylesheet" href="music.css">
+</head>
+
+<body>
+
+    <!-- Back to Main Page Button -->
+    <a href="index.html" class="back-btn">← Go Back</a>
+
+    <!-- Floating Birthday Message Card -->
+    <div class="birthday-card">
+        <div class="card-photo">
+            <img src="girls.png" alt="Profile" class="card-profile-img">
+        </div>
+        <div class="card-text">
+            <span class="card-title">Happy Birthday!</span>
+            <span class="card-sub">May your day be filled with joy & music 🎵</span>
+        </div>
+        <div class="card-sparkle"></div>
+    </div>
+
+    <div class="music-player-container">
+        <!-- ဓာတ်ပြားဝိုင်းပုံစံ Vinyl Record -->
+        <div class="vinyl-container">
+            <div class="vinyl-wrapper" id="vinyl">
+                <div class="vinyl-disc">
+                    <div class="vinyl-center"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- သီချင်းအချက်အလက်များ -->
+        <div class="track-info">
+            <h2 id="track-title">Track Title</h2>
+            <p id="track-artist">Birthday Special</p>
+        </div>
+
+        <!-- Audio Element (Hidden) -->
+        <audio id="audio" src=""></audio>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-knob" id="progress-knob"></div>
+            </div>
+            <div class="time-display">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <!-- Controls ခလုတ်များ -->
+        <div class="controls">
+            <button class="ctrl-btn" id="prev-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="icon">
+                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                </svg>
+            </button>
+            <button class="ctrl-btn play-btn" id="play-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="icon" id="play-icon">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="icon" id="pause-icon" style="display: none;">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </button>
+            <button class="ctrl-btn" id="next-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="icon">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="music.js"></script>
+</body>
+
+</html>

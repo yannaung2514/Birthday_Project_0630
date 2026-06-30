@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Jersey - Special Edition</title>
+    <link rel="stylesheet" href="jersey.css">
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="index.html" class="back-btn">← Go Back</a>
+
+    <div class="container">
+        <!-- Floating Age Picture (Left) -->
+        <div class="floating-picture floating-picture-left">
+            <img src="jersey_age1.png" alt="Age Celebration 1" class="age-image" id="ageImage1">
+            <img src="jersey_age2.png" alt="Age Celebration 2" class="age-image" id="ageImage2" style="display: none;">
+            <img src="jersey_age3.png" alt="Age Celebration 3" class="age-image" id="ageImage3" style="display: none;">
+        </div>
+
+        <!-- Floating Age Picture (Right) -->
+        <div class="floating-picture floating-picture-right">
+            <img src="jersey_age4.png" alt="Age Celebration 4" class="age-image" id="ageImage4">
+            <img src="jersey_age5.png" alt="Age Celebration 5" class="age-image" id="ageImage5" style="display: none;">
+            <img src="jersey_age6.png" alt="Age Celebration 6" class="age-image" id="ageImage6" style="display: none;">
+        </div>
+
+        <!-- Jersey Display -->
+        <div class="jersey-container fade-in">
+            <div class="jersey-frame">
+                <img src="jersey_girl.png" alt="Birthday Jersey" class="jersey-image">
+            </div>
+        </div>
+
+        <!-- Jersey Wishes -->
+        <div class="wishes-container">
+            <h1 class="wish-title">Game On! 🏀</h1>
+            <p class="wish-text">May your birthday be as legendary as your favorite player!</p>
+            <div class="wish-card">
+                <p>✨ Wishing you a year full of winning moments, championship victories, and endless joy!</p>
+            </div>
+        </div>
+
+        <!-- Jersey Stats -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <span class="stat-number">28</span>
+                <span class="stat-label">Jersey Number</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">MVP</span>
+                <span class="stat-label">Birthday Status</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">2026</span>
+                <span class="stat-label">Championship Year</span>
+            </div>
+        </div>
+
+        <!-- Floating Confetti -->
+        <div class="confetti-container" id="confettiContainer"></div>
+    </div>
+
+    <script src="jersey.js"></script>
+</body>
+</html>

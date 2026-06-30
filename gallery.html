@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Birthday Memories</title>
+    <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Balloon Container -->
+    <div class="balloon-container" id="balloon-container"></div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-btn">← Go Back</a>
+
+    <!-- Gallery Content -->
+    <div class="gallery-container">
+        <h1>My Birthday Memories</h1>
+        <p class="subtitle">Capturing the most beautiful moments of celebration ✨</p>
+
+        <!-- Photo Gallery Grid -->
+        <div class="photo-gallery">
+            
+            <!-- Photo 1 -->
+            <div class="photo-frame frame-1">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400" alt="Birthday Memory 1">
+                </div>
+                <div class="photo-caption">Blowing my birthday candles, welcoming this wonderful new chapter of my life.</div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="photo-frame frame-2">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=400" alt="Birthday Memory 2">
+                </div>
+                <div class="photo-caption">My awesome friends with me, celebrating and making the sweetest memories.</div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="photo-frame frame-3">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=400" alt="Birthday Memory 3">
+                </div>
+                <div class="photo-caption">The biggest, tastiest cake ever! Truly the happiest moment of the day.</div>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="photo-frame frame-4">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400" alt="Birthday Memory 4">
+                </div>
+                <div class="photo-caption">Dancing and laughing together until our feet hurt. Best night ever!</div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div class="photo-frame frame-5">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400" alt="Birthday Memory 5">
+                </div>
+                <div class="photo-caption">Happy portraits filled with love, laughter, and birthday joy.</div>
+            </div>
+
+            <!-- Photo 6 -->
+            <div class="photo-frame frame-6">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" alt="Birthday Memory 6">
+                </div>
+                <div class="photo-caption">Celebrating another year of amazing adventures and beautiful moments.</div>
+            </div>
+
+            <!-- Photo 7 -->
+            <div class="photo-frame frame-7">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400" alt="Birthday Memory 7">
+                </div>
+                <div class="photo-caption">Surrounded by love, laughter, and the best company anyone could ask for.</div>
+            </div>
+
+            <!-- Photo 8 -->
+            <div class="photo-frame frame-8">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1478146059778-26028b07395a?w=400" alt="Birthday Memory 8">
+                </div>
+                <div class="photo-caption">Making wishes and blowing candles - a moment of pure magic!</div>
+            </div>
+
+            <!-- Photo 9 -->
+            <div class="photo-frame frame-9">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400" alt="Birthday Memory 9">
+                </div>
+                <div class="photo-caption">Dancing the night away with the people who matter most.</div>
+            </div>
+
+            <!-- Photo 10 -->
+            <div class="photo-frame frame-10">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400" alt="Birthday Memory 10">
+                </div>
+                <div class="photo-caption">Smiles, laughter, and memories that will last a lifetime.</div>
+            </div>
+
+            <!-- Photo 11 -->
+            <div class="photo-frame frame-11">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=400" alt="Birthday Memory 11">
+                </div>
+                <div class="photo-caption">Another year older, another year wiser, and surrounded by love.</div>
+            </div>
+
+            <!-- Photo 12 -->
+            <div class="photo-frame frame-12">
+                <div class="photo-inner">
+                    <img src="https://images.unsplash.com/photo-1529543544277-750e0e3e4b5e?w=400" alt="Birthday Memory 12">
+                </div>
+                <div class="photo-caption">The perfect ending to another perfect birthday celebration!</div>
+            </div>
+
+        </div>
+
+        <!-- Controls Section -->
+        <div class="actions-bar">
+            <button class="btn btn-primary" onclick="shareMemories()">Share Memories</button>
+        </div>
+
+        <div class="copyright">© 2026 Birthday Project</div>
+    </div>
+    
+    <!-- Smooth Heart Shape Definition -->
+    <!-- HTML အောက်ခြေက SVG နေရာမှာ ဒါလေး အစားထိုးပေးပါ -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+                <!-- 💖 ဒီ Path က ပွပွကြီးမဖြစ်ဘဲ စုစုရစ်ရစ်နဲ့ ပိုလှတဲ့ နှလုံးသားပုံစံကို ထွက်စေပါတယ် -->
+                <path
+                    d="M 0.5, 0.85 C 0.25, 0.65, 0, 0.45, 0, 0.25 C 0, 0.1, 0.1, 0, 0.25, 0 C 0.35, 0, 0.45, 0.05, 0.5, 0.13 C 0.55, 0.05, 0.65, 0, 0.75, 0 C 0.9, 0, 1, 0.1, 1, 0.25 C 1, 0.45, 0.75, 0.65, 0.5, 0.85 Z" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <script src="gallery.js"></script>
+</body>
+</html>

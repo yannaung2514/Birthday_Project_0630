@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition"></div>
+    
+    <!-- 🎆 မီးရှူးမီးပန်းများ ဖောက်မည့် မျက်နှာပြင် -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Background မှာ ပျံမယ့် ပူဖောင်းများ -->
+    <div class="balloon-container" id="balloon-container"></div>
+
+    <div class="card-container">
+        <h1 class="fade-in">✨🎉 Happy Birthday! 🎉✨</h1>
+        
+        <!-- 📸 ဓာတ်ပုံ Slide Show နေရာ -->
+        <div class="slideshow-container fade-in">
+            <img src="https://picsum.photos/300/300?random=1" alt="Birthday Photo 1" class="slide active">
+            <img src="https://picsum.photos/300/300?random=2" alt="Birthday Photo 2" class="slide">
+            <img src="https://picsum.photos/300/300?random=3" alt="Birthday Photo 3" class="slide">
+        </div>
+
+        <!-- Modern Gallery Icon (Left Side) -->
+        <a href="gallery.html" class="gallery-btn gallery-left" aria-label="View Birthday Gallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e91e63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Gallery</span>
+        </a>
+
+        <!-- 💐 Flower Bucket Icon (Left Side) -->
+        <a href="flower.html" class="flower-btn flower-left" aria-label="Flower Bouquet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e91e63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Bucket/Basket -->
+                <path d="M4 11c0 0 1 9 8 9s8-9 8-9"/>
+                <path d="M3 11h18"/>
+                <path d="M6 11l1-6h10l1 6"/>
+                <!-- Flowers -->
+                <circle cx="9" cy="7" r="2.5"/>
+                <circle cx="15" cy="7" r="2.5"/>
+                <circle cx="12" cy="4" r="2.5"/>
+                <circle cx="7.5" cy="5.5" r="2"/>
+                <circle cx="16.5" cy="5.5" r="2"/>
+                <!-- Stems -->
+                <path d="M9 9.5v2"/>
+                <path d="M15 9.5v2"/>
+                <path d="M12 6.5v2"/>
+            </svg>
+            <span>Flowers</span>
+        </a>
+
+        <!-- 🎵 Music Icon (Left Side) -->
+        <a href="music.html" class="music-btn music-left" aria-label="Music">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e91e63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Vinyl Record - fills viewBox like gallery & flower icons -->
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5.5"/>
+                <circle cx="12" cy="12" r="2"/>
+                <!-- Tone arm -->
+                <path d="M19 5l-8 7"/>
+                <circle cx="19" cy="5" r="1.5"/>
+            </svg>
+            <span>Music</span>
+        </a>
+
+        <!-- 👕 Jersey Icon (Right Side, parallel to flowers) -->
+        <a href="jersey.html" class="jersey-btn jersey-right" aria-label="Jersey">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e91e63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Jersey/Basketball Jersey Shape -->
+                <path d="M6 4 L6 8 L4 10 L4 20 L20 20 L20 10 L18 8 L18 4"/>
+                <path d="M6 4 L10 6 L14 6 L18 4"/>
+                <path d="M10 6 L10 10"/>
+                <path d="M14 6 L14 10"/>
+                <!-- Jersey Number -->
+                <text x="12" y="16" text-anchor="middle" font-size="8" fill="#e91e63" stroke="none" font-weight="bold">28</text>
+            </svg>
+            <span>Jersey</span>
+        </a>
+
+        <!-- 🎂 Birthday Cake Candle Icon (Right Side) -->
+        <a href="cake.html" class="cake-btn cake-right" aria-label="Birthday Cake">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e91e63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Cake base -->
+                <path d="M5 13c0 0 1 7 7 7s7-7 7-7"/>
+                <path d="M4 13h16"/>
+                <path d="M6 13l1-4h10l1 4"/>
+                <!-- Frosting -->
+                <path d="M6 10h12"/>
+                <!-- Candle -->
+                <rect x="11" y="4" width="2" height="5" rx="1"/>
+                <!-- Flame -->
+                <circle cx="12" cy="3.5" r="1.5"/>
+            </svg>
+            <span>Cake</span>
+        </a>
+
+        <!-- ⏱️ Countdown Timer -->
+        <div class="countdown-container fade-in">
+            <p class="timer-title">Time Left Until Birthday: ⏳</p>
+            <div class="timer">
+                <div class="time-box"><span id="days">00</span><label>Days</label></div>
+                <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>Mins</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>Secs</label></div>
+            </div>
+        </div>
+        
+        <!-- မွေးနေ့ကိတ်မုန့်ပုံစံ -->
+        <div class="cake fade-in">
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+            <div class="top-layer"></div>
+            <div class="bottom-layer">
+                <span class="cake-text">HBD</span>
+            </div>
+        </div>
+
+        <p class="subtitle fade-in">Wishing you a wonderful day filled with joy and happiness!</p>
+        
+        <!-- ဝှက်ထားတဲ့ ဆုတောင်းစာတန်း -->
+        <div id="secret-message" class="hidden">
+            <h2>🎂 မင်္ဂလာပါ 🎂</h2>
+            <p>မွေးနေ့မှစ၍ နောင်နှစ်ပေါင်းများစွာတိုင် အောင်မြင်ပျော်ရွှင်သော ဘဝကို ပိုင်ဆိုင်နိုင်ပါစေကြောင်း ဆုတောင်းမေတ္တာ ပို့သအပ်ပါတယ်ဗျာ။</p>
+            <div class="confetti" id="confetti"></div>
+        </div>
+    </div>
+
+    <!-- 🎵 Happy Birthday Ringtone အသံဖိုင် (အွန်လိုင်းမှ အခမဲ့ Music လင့်ခ်) -->
+    <audio id="birthdayMusic" loop>
+        <source src="https://www.zedge.net/ringtones/16e96abd-1ad1-4d27-9173-3cd50c78141a" type="audio/ogg">
+        <!-- အကယ်၍ အထက်ပါလင့်ခ် အလုပ်မလုပ်ပါက သင့်စက်ထဲရှိ သီချင်းကို 'birthday.mp3' ဟုအမည်ပေး၍ ဤနေရာတွင် ထည့်နိုင်သည် -->
+        <!--source src="birthday.mp3" type="audio/mpeg"-->
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

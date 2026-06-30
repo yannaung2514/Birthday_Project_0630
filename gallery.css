@@ -1,0 +1,295 @@
+/* Gallery Page Styles - Modern Romantic Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #e1bee7 70%, #bbdefb 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fireworks Canvas */
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Balloon Container */
+.balloon-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    bottom: -100px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { 
+        bottom: -100px; 
+        transform: translateX(0) rotate(0deg); 
+        opacity: 0.8; 
+    }
+    100% { 
+        bottom: 105%; 
+        transform: translateX(50px) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+
+/* Gallery Container */
+.gallery-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.gallery-container h1 {
+    color: #fff;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    animation: fadeInDown 1s ease-out;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.gallery-container .subtitle {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease-out;
+    font-weight: 300;
+    font-style: italic;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Photo Gallery Grid */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 20px 0;
+}
+
+/* --- ၁။ အပြင်ဘက် Frame Card --- */
+.photo-frame {
+    position: relative;
+    background: transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    padding-bottom: 15px;
+}
+
+.photo-frame:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* --- ၂။ ဓာတ်ပုံအိမ် Container (White Border ကို အပြင်ကပတ်ပြီး ဓာတ်ပုံနဲ့ တသားတည်းဖြစ်စေမယ့် နည်းလမ်း) --- */
+.photo-inner {
+    position: relative;
+    width: 100%;
+    max-width: 300px;                    /* 💖 နှလုံးသားကို ပိုကျစ်ပြီး သေးသွားအောင် အရွယ်အစား ထိန်းလိုက်တာပါ */
+    margin: 0 auto;                      /* ကတ်ရဲ့ အလယ်ဗဟိုမှာ ကွက်တိကျနေစေဖို့ */
+    aspect-ratio: 1 / 1;                 
+    overflow: hidden;
+    
+    /* 🤍 ပုံကို နှလုံးသားပုံစံအတိုင်း အရင်ဆုံး ညှပ်ချလိုက်ပါတယ် */
+    clip-path: url(#heart-clip); 
+    
+    background: #FFFFFF;
+    padding: 12px;                       /* 🤍 အဖြူရောင်ဘောင် အထူ */
+    
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15);
+    transition: all 0.4s ease;
+}
+
+.photo-frame:hover .photo-inner {
+    box-shadow: 0 16px 45px rgba(233, 30, 99, 0.3);
+}
+
+/* --- ၃။ ဓာတ်ပုံကိုယ်တိုင် (အဖြူရောင်ဘောင်ထဲမှာ ကွက်တိ ထိုင်သွားစေပါတယ်) --- */
+.photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* ဓာတ်ပုံကိုပါ နှလုံးသားပုံစံအတိုင်း ထပ်တူကျအောင် clip-path ပေးပြီး padding ထဲ စီးဝင်စေပါတယ် */
+    clip-path: url(#heart-clip); 
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.photo-frame:hover .photo-inner img {
+    transform: scale(1.08);
+}
+
+/* Soft Gradients background for card inners if image fails */
+.frame-1 .photo-inner { background: #FFFFFF; }
+.frame-2 .photo-inner { background: #FFFFFF; }
+.frame-3 .photo-inner { background: #FFFFFF; }
+.frame-4 .photo-inner { background: #FFFFFF; }
+.frame-5 .photo-inner { background: #FFFFFF; }
+
+/* --- ၄။ ဓာတ်ပုံအောက်က စာသား --- */
+.photo-caption {
+    position: relative;
+    margin-top: 0px;
+    text-align: center;
+    color: #880e4f;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    line-height: 1.4;
+}
+
+/* Decorative heart accent */
+.photo-frame::before {
+    content: '💕';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    z-index: 5;
+    animation: pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(233, 30, 99, 0.3));
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    50% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+}
+
+/* Corner decorations - Soft sparkle */
+.photo-inner::after {
+    content: '✨';
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    font-size: 18px;
+    opacity: 0.8;
+    z-index: 2;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Buttons Bar */
+.actions-bar {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 28px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary { 
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+    color: white;
+}
+
+.btn-secondary { 
+    background: linear-gradient(135deg, #f48fb1 0%, #f06292 100%);
+    color: white;
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    color: #64748b;
+    font-weight: bold;
+    z-index: 100;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateX(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.copyright {
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 40px;
+    font-weight: 300;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gallery-container h1 { font-size: 2rem; }
+    .gallery-container .subtitle { font-size: 1rem; }
+    .photo-gallery { grid-template-columns: 1fr; gap: 40px; }
+    .photo-inner { width: 100%; max-width: 350px; margin: 0 auto; }
+    .actions-bar { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+    .gallery-container { padding: 20px 10px; }
+    .gallery-container h1 { font-size: 1.5rem; }
+}

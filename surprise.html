@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Roll Reveal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0b0b0d;
+            perspective: 1500px; /* Enables true 3D space for rolling */
+        }
+
+        /* --- LAYER 1: THE SURPRISE BACKDROP --- */
+        .surprise-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1e1b24 0%, #08080a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        #celebrationCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .surprise-content {
+            text-align: center;
+            z-index: 3;
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .surprise-layer.active .surprise-content {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .glow-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244, 239, 227, 0.2) 0%, rgba(244, 239, 227, 0) 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 1.8s ease;
+        }
+
+        .surprise-layer.active .glow-ring {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Gift Image Styling */
+        .gift-image-container {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin: 0 auto 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 35px;
+            box-shadow: 
+                0 25px 70px rgba(0,0,0,0.6),
+                0 0 50px rgba(244, 239, 227, 0.4);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .gift-image:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 
+                0 30px 80px rgba(0,0,0,0.7),
+                0 0 70px rgba(244, 239, 227, 0.5);
+        }
+
+        .reveal-title {
+            color: #f4efe3;
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+        }
+
+        .reveal-subtitle {
+            color: #8a8a93;
+            font-size: 1rem;
+        }
+
+        /* Close X Icon - Top Right Corner */
+        .close-x {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #f4efe3;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .close-x:hover {
+            transform: rotate(90deg) scale(1.2);
+            color: #fff;
+        }
+
+        .close-x.visible {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* --- LAYER 2: THE PAPER FRONT --- */
+        .paper-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            transform-style: preserve-3d;
+            transition: transform 1.6s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+            transform-origin: top right;
+        }
+
+        .secret-paper {
+            width: 100%;
+            height: 100%;
+            background-color: #fcfbfa;
+            background-image: radial-gradient(rgba(0,0,0,0.02) 1px, transparent 0);
+            background-size: 16px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+        }
+
+        /* Elegant Dotted Frame */
+        .dots-frame {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 2px dotted #c5c0b5;
+            border-radius: 4px;
+        }
+
+        .center-seal h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #4a463f;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+        }
+
+        .center-seal h2 {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #8a8a93;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* --- THE ROLL OVER REVEAL EFFECT --- */
+        .peel-trigger-zone {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        /* The corner fold preview */
+        .corner-peel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 110px 110px 0;
+            border-color: transparent transparent #eae4d7 transparent;
+            filter: drop-shadow(-6px 6px 8px rgba(0,0,0,0.1));
+            transition: border-width 0.4s ease;
+        }
+
+        .peel-trigger-zone:hover .corner-peel {
+            border-width: 0 150px 150px 0;
+        }
+
+        .peel-label {
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            color: #8c8574;
+            transform: rotate(45deg);
+        }
+
+        /* JavaScript triggered class: Simulates rolling up like a scroll */
+        .paper-wrapper.rolled-up {
+            transform: rotateX(45deg) rotateY(45deg) translate3d(500px, -800px, -500px) scale(0.1);
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back Layer: Surprise Destination -->
+    <div class="surprise-layer" id="backLayer">
+        <canvas id="celebrationCanvas"></canvas>
+        <div class="glow-ring"></div>
+        
+        <div class="surprise-content">
+            <div class="gift-image-container">
+                <img src="applese3.jpg" alt="Apple Watch SE 3" class="gift-image">
+            </div>
+            <h1 class="reveal-title">SURPRISE GIFT!</h1>
+            <p class="reveal-subtitle">Apple Watch &bull; Starlight Band</p>
+        </div>
+    </div>
+
+    <!-- Front Layer: Dotted Paper Wrapper -->
+    <div class="paper-wrapper" id="paperWrapper">
+        <div class="secret-paper">
+            <div class="dots-frame"></div>
+            <div class="center-seal">
+                <h1>Birthday Present</h1>
+                <h2>Secret Archive</h2>
+            </div>
+            
+            <!-- Corner Trigger Zone -->
+            <div class="peel-trigger-zone" onclick="rollAndReveal()">
+                <div class="corner-peel"></div>
+                <div class="peel-label">TAP TO PEEL</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function rollAndReveal() {
+            // Animate the upper layer to roll up and out of the way
+            document.getElementById('paperWrapper').classList.add('rolled-up');
+            
+            // Activate surprise entrance
+            document.getElementById('backLayer').classList.add('active');
+            
+            // Show close X icon after reveal
+            setTimeout(() => {
+                const closeX = document.createElement('div');
+                closeX.className = 'close-x';
+                closeX.innerHTML = '✕';
+                closeX.onclick = closeSurprise;
+                document.body.appendChild(closeX);
+                setTimeout(() => closeX.classList.add('visible'), 100);
+            }, 1500);
+            
+            // Pop the celebratory starburst particles
+            triggerBurst();
+        }
+
+        function closeSurprise() {
+            // Go back to previous page
+            window.history.back();
+        }
+
+        function triggerBurst() {
+            const canvas = document.getElementById('celebrationCanvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+
+            const particles = [];
+            const palette = ['#f4efe3', '#ffd60a', '#ffffff', '#ff9f0a'];
+
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: w / 2,
+                    y: h / 2,
+                    r: Math.random() * 3 + 2,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.5) * 14 - 3,
+                    g: 0.2,
+                    alpha: 1,
+                    decay: Math.random() * 0.02 + 0.005
+                });
+            }
+
+            function run() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach((p, idx) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.g;
+                    p.alpha -= p.decay;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+
+                    if (p.alpha <= 0) particles.splice(idx, 1);
+                });
+
+                if (particles.length > 0) requestAnimationFrame(run);
+            }
+            run();
+        }
+    </script>
+</body>
+</html>
